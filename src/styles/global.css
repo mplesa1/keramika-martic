@@ -290,6 +290,16 @@ dialog.lb .lb-count{color:#CFE6F8;font-weight:500;margin-left:10px;font-variant-
 .legal .made:hover{color:#fff}
 .legal .made img{height:20px;width:auto;filter:none}
 
+/* trajanje gradnje */
+.duration{margin-top:32px;background:var(--mist);border-radius:var(--r);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.prose .duration{margin-top:8px}
+.duration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duration-grid div{background:var(--paper);border-radius:12px;padding:16px 18px;display:grid;gap:4px}
+.duration-grid strong{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;color:var(--navy)}
+.duration-grid small{font-size:.5em;font-style:italic;color:var(--sky);margin-left:2px}
+.duration-grid span{color:var(--ink);font-weight:600}
+.duration .note{margin:0}
+
 /* traka za mobitel */
 .dock{display:none}
 
