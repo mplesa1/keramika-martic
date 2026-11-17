@@ -59,6 +59,15 @@
     io.observe(el);
   });
 
+  // --- animacija gradnje kreće tek kad dođe na ekran, i staje kad ode s njega ---
+  var proc = document.querySelector('.proc');
+  if (proc) {
+    proc.classList.add('wait');
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ proc.classList.toggle('wait', !en.isIntersecting); });
+    }, {threshold: 0.4}).observe(proc);
+  }
+
   // --- brojke se odbroje kad dođu u vidno polje ---
   var co = new IntersectionObserver(function(es){
     es.forEach(function(en){

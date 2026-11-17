@@ -211,6 +211,8 @@ dialog.lb .lb-count{color:#CFE6F8;font-weight:500;margin-left:10px;font-variant-
 .proc-steps li{background:linear-gradient(var(--line),var(--line)) 0 0/100% 5px no-repeat;border-radius:3px}
 .proc-steps span{font-weight:700;font-size:.95rem;color:var(--muted)}
 .proc svg *,.proc-steps li::before,.proc-steps span{animation-duration:18s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+/* dok animacija nije na ekranu, stoji na početku (klasu .wait postavlja site.js) */
+.proc.wait svg *,.proc.wait .proc-steps li::before,.proc.wait .proc-steps span{animation-play-state:paused}
 .p-scene{animation-name:pScene}
 .p-pit{transform-box:fill-box;transform-origin:50% 0;animation-name:pPit}
 .p-exc{opacity:0;animation-name:pExc}
