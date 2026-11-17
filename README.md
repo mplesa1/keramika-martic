@@ -31,6 +31,12 @@ Tekstovi u JSON datotekama su HTML, pa poveznice pišu kao `<a href="/bazenske-f
 
 Nova usluga: dodaj zapis u `services.json` i u popis `services` u `site.ts`. Stranica, izbornik, podnožje i sitemap slože se sami.
 
+## Fotografije
+
+Fotografije idu u `public/img/` ili `public/radovi/` kao `.webp`, najviše oko 1300 px širine. Pri izgradnji `src/integrations/responsive-images.mjs` napravi manje inačice (480 i 800 px) i dopiše `srcset`, pa mobitel skida manje datoteke. Ručno ništa ne treba.
+
+Iz JPG-a u WebP: `cwebp -q 78 -resize 1300 0 slika.jpg -o public/img/ime-slike.webp`
+
 ## Objava
 
 Svaki push na `master` pokreće `.github/workflows/deploy.yml`, koji izgradi stranicu i objavi je na GitHub Pages. Domena se postavlja datotekom `public/CNAME`.

@@ -16,7 +16,7 @@
   function show(i){
     at = (i + list.length) % list.length;
     var img = list[at].querySelector('img'), c = list[at].querySelector('figcaption');
-    big.src = img.currentSrc || img.src;
+    big.src = img.getAttribute('src'); // puna veličina, ne manja inačica iz srcset
     big.alt = img.alt;
     cap.textContent = c ? c.textContent : '';
     count.textContent = (at + 1) + ' / ' + list.length;
