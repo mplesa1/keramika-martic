@@ -1,5 +1,5 @@
 ---
-// Zaglavlje podstranice: putanja, nadnaslov i H1, uz opcionalni uvod i fotografiju.
+// Zaglavlje podstranice: nadnaslov i H1 (putanja je samo u strukturiranim podacima), uz opcionalni uvod i fotografiju.
 interface Props {
   crumb: string;
   eyebrow: string;
@@ -12,10 +12,6 @@ const { crumb, eyebrow, h1, intro, img, imgAlt } = Astro.props;
 ---
 <section class="page-head">
   <div class="wrap">
-    <ol class="crumbs">
-      <li><a href="/">Početna</a></li>
-      <li aria-current="page">{crumb}</li>
-    </ol>
     {img ? (
       <div class="hero-grid">
         <div class="hero-copy">
