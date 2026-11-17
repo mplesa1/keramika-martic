@@ -1,0 +1,44 @@
+---
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site">
+  <div class="wrap foot">
+    <div class="col">
+      <img src="/logo.svg" alt="Martić, ugradnja bazenske opreme" width="612" height="198" loading="lazy" />
+      <p>{site.tagline}</p>
+    </div>
+    <div>
+      <h4>Usluge</h4>
+      <ul>
+        {services.map((s) => <li><a href={`/${s.slug}/`}>{s.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4>Stranice</h4>
+      <ul>
+        <li><a href="/radovi/">Radovi</a></li>
+        <li><a href="/o-nama/">O nama</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+        <li><a href="/pravila-privatnosti/">Pravila privatnosti</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Podaci o tvrtki</h4>
+      <ul>
+        <li>{site.legalName}</li>
+        <li>{site.street}, {site.town}</li>
+        <li>OIB: {site.oib}</li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {year} Martić. Cijena bazena formira se individualnom ponudom.</span>
+    <span>Obrt nije u sustavu PDV-a.</span>
+    <a class="made" href="https://codilas.com" target="_blank" rel="noopener">
+      Izradio <img src="/codilas.svg" alt="" width="20" height="20" /> Codilas
+    </a>
+  </div>
+</footer>

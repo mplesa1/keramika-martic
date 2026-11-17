@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallCard from '../components/CallCard.astro';
+import pages from '../data/pages.json';
+const p = pages['pravila-privatnosti'];
+---
+<Base title={p.title} description={p.desc}>
+  <PageHead crumb={p.nav} eyebrow={p.eyebrow} h1={p.h1} />
+  <div class="waves" role="presentation"></div>
+  <div class="wrap article">
+    <article class="prose"><Fragment set:html={p.body} /></article>
+    <aside class="side"><CallCard /></aside>
+  </div>
+</Base>

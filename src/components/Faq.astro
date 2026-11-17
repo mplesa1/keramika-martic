@@ -1,0 +1,13 @@
+---
+import type { FaqItem } from '../data/site';
+interface Props { items: FaqItem[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((i, n) => (
+    <details open={n === 0}>
+      <summary set:html={i.q} />
+      <p set:html={i.a} />
+    </details>
+  ))}
+</div>

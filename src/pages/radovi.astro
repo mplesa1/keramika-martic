@@ -1,0 +1,49 @@
+---
+// Galerija radova. Fotografije i kategorije su u src/data/gallery.json.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import gallery from '../data/gallery.json';
+import { breadcrumbLd } from '../data/site';
+---
+<Base
+  title="Radovi: izvedeni bazeni, folije i strojarnice | Martić"
+  description="Fotografije bazena koje je izveo Martić: gotovi bazeni, gradnja u fazama, bazenske folije, strojarnice i rasvjeta."
+  jsonLd={[breadcrumbLd('Radovi', '/radovi/')]}
+>
+  <PageHead
+    crumb="Radovi"
+    eyebrow="Radovi"
+    h1="Bazeni koje smo izveli"
+    intro="Gotovi bazeni, gradnja u fazama, folije i strojarnice. Sve fotografije su s naših gradilišta, a klikom na fotografiju otvarate je u punoj veličini."
+  />
+  <section class="band" style="padding-top:40px">
+    <div class="wrap">
+      <div class="filters" id="filters">
+        <button type="button" data-cat="sve" aria-pressed="true">Sve</button>
+        {gallery.cats.map((c) => <button type="button" data-cat={c.id} aria-pressed="false">{c.label}</button>)}
+      </div>
+      <div class="gallery wide" id="gallery">
+        {gallery.items.map((g) => (
+          <figure data-cat={g.cat}>
+            <img src={g.src} alt={g.alt} loading="lazy" width={g.w} height={g.h} />
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const f = document.getElementById('filters');
+  const g = document.getElementById('gallery');
+  f?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b || !g) return;
+    f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const c = b.dataset.cat;
+    g.querySelectorAll<HTMLElement>('figure').forEach((x) => {
+      x.hidden = !(c === 'sve' || x.dataset.cat === c);
+    });
+  });
+</script>

@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import BuildAnimation from '../components/BuildAnimation.astro';
+import ContactForm from '../components/ContactForm.astro';
+import homeFaq from '../data/home-faq.json';
+import { site, faqLd } from '../data/site';
+---
+<Base
+  title="Izgradnja bazena za kuće i vile | Martić bazeni"
+  description="Gradimo betonske i blok bazene ključ u ruke, s folijom Alkorplan, strojarnicom i rasvjetom. Više od 90 bazena u 7 godina. Besplatna izmjera u cijeloj Hrvatskoj."
+  jsonLd={[faqLd(homeFaq)]}
+>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Ugradnja bazenske opreme · cijela Hrvatska</p>
+      <h1>Izgradnja bazena za kuće i vile</h1>
+      <p class="lead">Gradimo betonske bazene i bazene od stiropor blokova, oblažemo ih varenom folijom i ugrađujemo filtraciju, doziranje i rasvjetu. Cijeli bazen radi ista ekipa, pa imate jedan broj za sve.</p>
+      <div class="cta">
+        <a class="btn btn-call" href="tel:+385981755428">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          Nazovite 098 175 5428
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/385981755428" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.2c.2 0 .5 0 .7.5l.9 2.1c.1.2 0 .5-.1.7l-.6.8c.7 1.3 1.7 2.3 3 3l.8-.9c.2-.2.4-.2.7-.1l2 .9c.4.2.5.4.5.6 0 1.2-1 2.2-2.2 2.2-3.9 0-8-4.1-8-8 0-1.1.9-1.800 1.6-1.800z" fill-rule="evenodd"/></svg>
+          Pišite na WhatsApp
+        </a>
+      </div>
+      <ul class="facts">
+        <li>Betonski i blok bazeni</li>
+        <li>Varena folija</li>
+        <li>Vanjski i unutarnji bazeni</li>
+      </ul>
+    </div>
+    <div class="hero-photos">
+      <img class="tall" fetchpriority="high" src="/img/bazen-plava-folija-nadstresnica.webp" alt="Gotov vanjski bazen s plavom folijom i bijelim rubnim kamenom, u pozadini drvena nadstrešnica" width="1300" height="1733">
+      <img class="small" src="/img/bazen-uz-drvenu-kucu.webp" alt="Bazen sa stepenicama uz drvenu kuću i suncobran" width="1080" height="648">
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Martić u brojkama">
+  <div class="wrap stats-grid">
+    <div><strong><span data-count="90">90</span>+</strong><span class="l">izvedenih bazena</span></div>
+    <div><strong><span data-count="7">7</span></strong><span class="l">godina gradimo bazene</span></div>
+    <div><strong><span data-count="3">3</span></strong><span class="l">godine jamstva na radove</span></div>
+    <div><strong><span data-count="20">20</span></strong><span class="l">dana gradnje uz gotov iskop</span></div>
+  </div>
+</section>
+
+<div class="waves" role="presentation"></div>
+
+<section id="usluge">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Što radimo</p>
+      <h2>Bazen od temelja do rasvjete</h2>
+      <p class="lead">Možete nas zvati za cijeli bazen ili samo za jedan dio posla, na primjer novu foliju u starom bazenu ili zamjenu pumpe.</p>
+    </div>
+    <div class="services">
+      <a class="svc" href="/izgradnja-bazena/">
+        <img src="/img/bazen-plava-folija-terasa.webp" alt="Gotov bazen s plavom folijom i sivim opločenjem terase" loading="lazy" width="900" height="1200">
+        <h3>Izgradnja bazena ključ u ruke</h3>
+        <p>Betonski bazen u oplati ili bazen od stiropor blokova. Dogovorimo dimenzije i dubinu, a vi dobijete bazen napunjen vodom i spreman za kupanje.</p>
+        <span class="more">Više o izgradnji bazena</span>
+      </a>
+      <a class="svc" href="/bazenske-folije/">
+        <img src="/img/bazen-mramorna-folija-stepenice.webp" alt="Bazen obložen folijom s uzorkom mramora, sa stepenicama u kutu" loading="lazy" width="900" height="1200">
+        <h3>Bazenske folije</h3>
+        <p>Postavljamo armiranu PVC foliju koju varimo na licu mjesta, pa prati svaki oblik, stepenice i klupe. Radimo je i u postojećim bazenima koji propuštaju.</p>
+        <span class="more">Više o bazenskim folijama</span>
+      </a>
+      <a class="svc" href="/strojarnica-i-oprema/">
+        <img src="/img/strojarnica-bazena.webp" alt="Strojarnica bazena s pumpama, pješčanim filterom i cijevima" loading="lazy" width="900" height="1200">
+        <h3>Strojarnica i oprema</h3>
+        <p>Pumpe, pješčani filteri, cjevovod i automatsko doziranje klora i pH. Slažemo strojarnicu tako da se do svakog ventila može doći rukom.</p>
+        <span class="more">Više o opremi</span>
+      </a>
+      <a class="svc" href="/rasvjeta-i-dodaci/">
+        <img src="/img/unutarnji-bazen-led-rasvjeta.webp" alt="Unutarnji bazen osvijetljen plavom LED rasvjetom" loading="lazy" width="900" height="1200">
+        <h3>Rasvjeta i dodaci</h3>
+        <p>Podvodna LED rasvjeta, pokrivala za bazen i vodopadi. Većinu toga možemo ugraditi i naknadno.</p>
+        <span class="more">Više o rasvjeti i dodacima</span>
+      </a>
+      <a class="svc" id="hidroizolacija" href="/hidroizolacija/">
+        <img src="/img/hidroizolacija-terase.webp" alt="Terasa s nanesenom hidroizolacijom i ojačanim spojevima" loading="lazy" width="900" height="1200">
+        <span class="tag">Druga usluga</span>
+        <h3>Hidroizolacija</h3>
+        <p>Pripremamo podlogu i postavljamo hidroizolaciju kupaonica i terasa, uključujući tekuću foliju.</p>
+        <span class="more">Više o hidroizolaciji</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="radovi">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Naši radovi</p>
+      <h2>Bazeni koje smo izveli</h2>
+      <p class="lead">U sedam godina izveli smo više od 90 bazena. Ovo je dio njih, a klikom na fotografiju otvarate je u punoj veličini.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="/img/l-bazen-pogled-na-more.webp" alt="Bazen u obliku slova L s pogledom na more" loading="lazy" width="1100" height="825"><figcaption>Bazen u obliku slova L na kosom terenu</figcaption></figure>
+      <figure><img src="/img/bazen-tirkizna-folija-stepenice.webp" alt="Dugi bazen sa svijetlom folijom i tamnim stepenicama" loading="lazy" width="900" height="1200"><figcaption>Svijetla folija i tamne stepenice</figcaption></figure>
+      <figure><img src="/img/bazen-uz-kucu.webp" alt="Uski bazen s plavom folijom uz terasu kuće" loading="lazy" width="1000" height="750"><figcaption>Uski bazen uz terasu</figcaption></figure>
+      <figure><img src="/img/bazen-nocna-rasvjeta.webp" alt="Vanjski bazen noću, osvijetljen podvodnom rasvjetom" loading="lazy" width="900" height="1200"><figcaption>Podvodna rasvjeta noću</figcaption></figure>
+      <figure><img src="/img/bazen-na-travi.webp" alt="Bazen s pokrivalom na travnjaku, okružen ležaljkama" loading="lazy" width="1000" height="750"><figcaption>Bazen na travnjaku, s pokrivalom</figcaption></figure>
+      <figure><img src="/img/ovalni-bazen-vodopad.webp" alt="Ovalni bazen s plavom folijom i vodopadom od inoksa" loading="lazy" width="900" height="1200"><figcaption>Ovalni bazen s vodopadom</figcaption></figure>
+      <figure><img src="/img/bazen-siva-folija.webp" alt="Bazen obložen sivom folijom ispred moderne kuće" loading="lazy" width="900" height="1200"><figcaption>Siva folija, prije punjenja</figcaption></figure>
+      <figure><img src="/img/unutarnji-bazen-rgb-rasvjeta.webp" alt="Unutarnji bazen s rasvjetom u boji" loading="lazy" width="900" height="1200"><figcaption>Unutarnji bazen s rasvjetom u boji</figcaption></figure>
+      <figure><img src="/img/bazen-plava-folija-terasa.webp" alt="Bazen s plavom folijom i sivim opločenjem terase" loading="lazy" width="900" height="1200"><figcaption>Plava folija i bijeli rubni kamen</figcaption></figure>
+    </div>
+    <p class="after"><a class="btn btn-call" href="/kontakt/">Dogovorite izmjeru</a><a class="more" href="/radovi/">Pogledajte sve radove</a></p>
+  </div>
+</section>
+
+<section id="kako-radimo">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Kako radimo</p>
+      <h2>Od prvog poziva do kupanja</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Razgovor i izmjera</h3><p>Dođemo na parcelu, pogledamo teren i pristup, i dogovorimo veličinu, dubinu i mjesto strojarnice.</p></li>
+      <li><h3>Ponuda</h3><p>Dobijete pisanu ponudu sa stavkama. Vidi se koliko stoji konstrukcija, koliko folija, a koliko oprema.</p></li>
+      <li><h3>Konstrukcija</h3><p>Betoniramo ploču i zidove ili slažemo blokove, i u zidove ugrađujemo skimere, mlaznice i kućišta rasvjete.</p></li>
+      <li><h3>Folija i oprema</h3><p>Varimo foliju, spajamo cjevovod i slažemo strojarnicu. Sve spojeve provjerimo prije punjenja.</p></li>
+      <li><h3>Punjenje i primopredaja</h3><p>Napunimo bazen, pustimo filtraciju u rad i pokažemo vam kako se bazen održava.</p></li>
+    </ol>
+    <BuildAnimation />
+    <div class="build">
+      <figure><img src="/img/gradnja-bazena-oplata-armatura.webp" alt="Oplata i armatura za betonski bazen" loading="lazy" width="900" height="1200"><figcaption>Oplata i armatura betonskog bazena</figcaption></figure>
+      <figure><img src="/img/gradnja-bazena-stiropor-blokovi.webp" alt="Zidovi bazena od stiropor blokova" loading="lazy" width="900" height="1200"><figcaption>Zidovi od stiropor blokova</figcaption></figure>
+      <figure><img src="/img/postavljanje-sive-folije.webp" alt="Bazen s postavljenom sivom folijom" loading="lazy" width="900" height="1200"><figcaption>Folija je zavarena, slijedi punjenje</figcaption></figure>
+      <figure><img src="/img/strojarnica-filter-pumpa.webp" alt="Pješčani filter i pumpa u strojarnici" loading="lazy" width="900" height="1200"><figcaption>Filter i pumpa spojeni na cjevovod</figcaption></figure>
+    </div>
+    <p class="after muted">Gradnja traje oko 20 dana ako je iskop već gotov, a oko mjesec dana ako radimo i iskop.</p>
+  </div>
+</section>
+
+<section class="band" id="folije">
+  <div class="wrap split">
+    <div class="col">
+      <p class="eyebrow">Folije</p>
+      <h2>Folija određuje boju vode</h2>
+      <p>Ista voda izgleda tirkizno na svijetloj foliji, tamnoplavo na plavoj i zelenkasto sivo na sivoj. Zato uzorke donosimo na izmjeru, da ih vidite na svom dvorištu i pri dnevnom svjetlu.</p>
+      <div class="swatches">
+        <figure><img src="/img/folija-mramor.webp" alt="Bazenska folija s uzorkom bijelog mramora" loading="lazy" width="700" height="700"><figcaption>Mramor</figcaption></figure>
+        <figure><img src="/img/folija-siva.webp" alt="Siva bazenska folija zrnate površine" loading="lazy" width="700" height="933"><figcaption>Siva</figcaption></figure>
+        <figure><img src="/img/folija-plava.webp" alt="Plava bazenska folija pod vodom" loading="lazy" width="700" height="933"><figcaption>Plava</figcaption></figure>
+      </div>
+      <p class="muted">Ugrađujemo foliju Alkorplan debljine 1,5 do 2 mm.</p>
+      <a class="more" href="/bazenske-folije/">Sve o bazenskim folijama</a>
+    </div>
+    <div class="col equip">
+      <p class="eyebrow">Oprema</p>
+      <h2>Strojarnica koja se lako održava</h2>
+      <img src="/img/automatika-doziranje.webp" alt="Upravljačka jedinica bazena s prikazom temperature i vrijednosti vode" loading="lazy" width="700" height="933">
+      <ul class="checks">
+        <li>Pumpa i pješčani filter odabrani prema volumenu bazena</li>
+        <li>Automatsko doziranje klora i pH, da vodu ne mjerite svaki dan</li>
+        <li>Upravljanje i očitanje temperature na jednom zaslonu</li>
+      </ul>
+      <a class="more" href="/strojarnica-i-oprema/">Sve o strojarnici i opremi</a>
+    </div>
+  </div>
+</section>
+
+<section id="o-nama">
+  <div class="wrap about">
+    <img src="/img/ovalni-bazen-vodopad.webp" alt="Ovalni bazen s plavom folijom i vodopadom od inoksa" loading="lazy" width="900" height="1200">
+    <div class="col">
+      <p class="eyebrow">O nama</p>
+      <h2>Mala ekipa koja bazen radi od početka do kraja</h2>
+      <p class="lead">Keramika Martić je obrt iz Selnice Šćitarjevske kod Velike Gorice, a radimo u cijeloj Hrvatskoj. Uz bazene godinama radimo i hidroizolaciju kupaonica i terasa, pa dobro znamo gdje voda traži put.</p>
+      <p>Na gradilištu ste u kontaktu s istim ljudima koji su bili na izmjeri. Ako nešto na bazenu zapne i nakon predaje, zovete isti broj.</p>
+      <p>Bazenima se bavimo sedam godina i do sada smo ih izveli više od 90. Na radove dajemo tri godine jamstva, a na foliju i opremu vrijedi tvorničko jamstvo.</p>
+      <a class="more" href="/o-nama/">Više o nama</a>
+    </div>
+  </div>
+</section>
+
+<div class="waves" role="presentation"></div>
+
+<section id="pitanja">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Česta pitanja</p>
+      <h2>Što nas ljudi najčešće pitaju</h2>
+    </div>
+    <Faq items={homeFaq} />
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="col">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Javite se, dogovorimo izmjeru</h2>
+      <p>Najbrže je pozivom ili porukom na WhatsApp. Pošaljite fotografiju dvorišta i okvirne dimenzije, pa ćemo vam odmah reći što je izvedivo.</p>
+      <a class="big-phone" href={site.phoneHref}>098 175 5428</a>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/385981755428" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.2 5.2c.2 0 .5 0 .7.5l.9 2.1c.1.2 0 .5-.1.7l-.6.8c.7 1.3 1.7 2.3 3 3l.8-.9c.2-.2.4-.2.7-.1l2 .9c.4.2.5.4.5.6 0 1.2-1 2.2-2.2 2.2-3.9 0-8-4.1-8-8 0-1.1.9-1.800 1.6-1.800z" fill-rule="evenodd"/></svg>
+          Otvori WhatsApp
+        </a>
+      </div>
+      <dl>
+        <div><dt>E-mail</dt><dd>keramikamartic@gmail.com</dd></div>
+        <div><dt>Područje rada</dt><dd>Cijela Hrvatska</dd></div>
+        <div><dt>Adresa</dt><dd>Selnica Šćitarjevska 103h, Selnica Šćitarjevska</dd></div>
+      </dl>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+
+</Base>

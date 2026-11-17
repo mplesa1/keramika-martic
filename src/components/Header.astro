@@ -1,0 +1,37 @@
+---
+import { site, services } from '../data/site';
+
+const path = Astro.url.pathname;
+const isService = services.some((s) => path === `/${s.slug}/`);
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Martić, ugradnja bazenske opreme, početna">
+      <img src="/logo-znak.svg" alt="Martić, ugradnja bazenske opreme" width="612" height="198" />
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Izbornik">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Glavni izbornik">
+      <a href="/" aria-current={current('/')}>Početna</a>
+      <div class="has-sub">
+        <a href="/#usluge" aria-current={isService ? 'page' : undefined}>Usluge</a>
+        <div class="sub">
+          <div class="sub-box">
+            {services.map((s) => (
+              <a href={`/${s.slug}/`} aria-current={current(`/${s.slug}/`)}>{s.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <a href="/radovi/" aria-current={current('/radovi/')}>Radovi</a>
+      <a href="/o-nama/" aria-current={current('/o-nama/')}>O nama</a>
+      <a href="/kontakt/" aria-current={current('/kontakt/')}>Kontakt</a>
+    </nav>
+    <a class="btn btn-call" href={site.phoneHref}>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"></path></svg>
+      {site.phone}
+    </a>
+  </div>
+</header>

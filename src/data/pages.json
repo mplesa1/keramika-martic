@@ -1,0 +1,29 @@
+{
+ "o-nama": {
+  "slug": "o-nama",
+  "nav": "O nama",
+  "eyebrow": "O nama",
+  "title": "O nama | Martić, ugradnja bazenske opreme",
+  "desc": "Martić gradi bazene, postavlja bazenske folije i opremu te izvodi hidroizolaciju. Mala ekipa koja posao vodi od izmjere do primopredaje.",
+  "h1": "Mala ekipa koja bazen radi od početka do kraja",
+  "body": "\n<p class=\"lead\">Keramika Martić je obrt sa sjedištem u Selnici Šćitarjevskoj kod Velike Gorice. Gradimo bazene, postavljamo bazenske folije i opremu te izvodimo hidroizolaciju terasa i kupaonica.</p>\n<h2>Kako smo došli do bazena</h2>\n<p>Počeli smo s keramikom i hidroizolacijom. Bazeni su došli nakon toga, i u njima se to iskustvo dobro vidi: bazen je velika posuda koja ne smije propuštati, a oko nje su terasa i strojarnica u kojima vrijedi isto.</p>\n<p>Danas radimo samo bazene i hidroizolaciju. Bazenima se bavimo sedam godina i do sada smo ih izveli više od 90.</p>\n<figure><img src=\"/img/l-bazen-pogled-na-more.webp\" alt=\"Bazen u obliku slova L s pogledom na more\" loading=\"lazy\" width=\"900\" height=\"600\"><figcaption>Bazen u obliku slova L na kosom terenu</figcaption></figure>\n<h2>Kako radimo</h2>\n<p>Tko dođe na izmjeru, taj je poslije i na gradilištu. Ponudu dobijete napismeno i po stavkama, pa vidite koliko stoji koji dio posla i možete birati.</p>\n<p>Ako teren ne dopušta bazen kakav ste zamislili, to kažemo odmah i predložimo što se može. Nakon predaje ostaje isti broj telefona, za pitanje o održavanju ili za kvar.</p>\n<p>Na radove dajemo tri godine jamstva. Na foliju i opremu vrijedi tvorničko jamstvo proizvođača.</p>\n<h2>Gdje radimo</h2>\n<p>Radimo u cijeloj Hrvatskoj. Na izmjeru dolazimo besplatno i bez obveze.</p>\n"
+ },
+ "kontakt": {
+  "slug": "kontakt",
+  "nav": "Kontakt",
+  "eyebrow": "Kontakt",
+  "title": "Kontakt | Martić, ugradnja bazenske opreme",
+  "desc": "Nazovite 098 175 5428 ili pišite na WhatsApp. Dogovorite izmjeru i ponudu za bazen, foliju, opremu ili hidroizolaciju.",
+  "h1": "Javite se, dogovorimo izmjeru",
+  "body": "\n<p class=\"lead\">Najbrže je pozivom ili porukom na WhatsApp. Pošaljite fotografiju dvorišta i okvirne dimenzije, pa ćemo vam odmah reći što je izvedivo.</p>\n<p><a class=\"big-phone\" style=\"color:var(--navy)\" href=\"tel:+385981755428\">098 175 5428</a></p>\n<h2>Podaci</h2>\n<ul>\n  <li>Telefon i WhatsApp: 098 175 5428</li>\n  <li>E-mail: keramikamartic@gmail.com</li>\n  <li>Adresa: Selnica Šćitarjevska 103h, Selnica Šćitarjevska</li>\n  <li>Područje rada: cijela Hrvatska</li>\n</ul>\n<h2>Pošaljite upit</h2>\n<form class=\"ask\" id=\"ask\" novalidate style=\"border:1px solid var(--line)\">\n  <div class=\"two\">\n    <div class=\"field\"><label for=\"f-ime\">Ime</label><input id=\"f-ime\" name=\"ime\" autocomplete=\"name\"></div>\n    <div class=\"field\"><label for=\"f-mjesto\">Mjesto</label><input id=\"f-mjesto\" name=\"mjesto\" autocomplete=\"address-level2\"></div>\n  </div>\n  <div class=\"field\"><label for=\"f-sto\">Što vas zanima</label>\n    <select id=\"f-sto\" name=\"sto\"><option>Novi bazen</option><option>Folija u postojeći bazen</option><option>Strojarnica i oprema</option><option>Rasvjeta i dodaci</option><option>Hidroizolacija</option></select></div>\n  <div class=\"field\"><label for=\"f-poruka\">Poruka</label><textarea id=\"f-poruka\" name=\"poruka\" rows=\"4\" placeholder=\"Npr. bazen 8 × 4 m, kuća u izgradnji\"></textarea></div>\n  <a class=\"btn btn-send\" id=\"send\" href=\"https://wa.me/385981755428\" target=\"_blank\" rel=\"noopener\">Pošalji na WhatsApp</a>\n  <p class=\"note\">Gumb otvara WhatsApp s napisanom porukom. Ništa se ne šalje dok je sami ne pošaljete.</p>\n</form>\n<h2>Što nam pomaže da brže odgovorimo</h2>\n<ul>\n  <li>mjesto gdje je parcela</li>\n  <li>okvirne dimenzije bazena koji želite</li>\n  <li>fotografija dvorišta ili postojećeg bazena</li>\n  <li>kada biste htjeli da bazen bude gotov</li>\n</ul>\n"
+ },
+ "pravila-privatnosti": {
+  "slug": "pravila-privatnosti",
+  "nav": "Pravila privatnosti",
+  "eyebrow": "Pravila privatnosti",
+  "title": "Pravila privatnosti | Martić",
+  "desc": "Koje podatke prikuplja stranica Martić bazeni i kako ih koristimo.",
+  "h1": "Pravila privatnosti",
+  "body": "\n<p class=\"lead\">Ova stranica ne traži registraciju i ne sprema podatke iz obrasca za upit. Ovdje piše što se s vašim podacima događa kada nam se javite.</p>\n<h2>Tko je odgovoran za podatke</h2>\n<p>Keramika Martić, keramičarski obrt, vl. Anto Martić, Selnica Šćitarjevska 103h, Selnica Šćitarjevska, OIB 87976042023. Kontakt za pitanja o podacima: keramikamartic@gmail.com.</p>\n<h2>Obrazac za upit</h2>\n<p>Obrazac na stranici ne šalje podatke nama ni bilo kome drugome. On samo složi poruku i otvori WhatsApp na vašem uređaju. Poruku šaljete sami, iz svoje aplikacije.</p>\n<h2>Kada nam se javite</h2>\n<p>Ako nas nazovete, pošaljete poruku ili e-mail, koristimo vaše ime, broj telefona i ono što nam napišete samo da odgovorimo na upit, izradimo ponudu i izvedemo posao. Podatke ne prodajemo i ne dajemo drugima, osim kada to traži zakon.</p>\n<h2>Kolačići i statistika</h2>\n<p>Stranica ne koristi kolačiće ni alate za praćenje posjeta.</p>\n<h2>Vaša prava</h2>\n<p>Možete zatražiti uvid u podatke koje o vama imamo, njihov ispravak ili brisanje. Javite se na kontakt naveden gore. Prigovor možete podnijeti i Agenciji za zaštitu osobnih podataka (AZOP).</p>\n"
+ }
+}

@@ -1,0 +1,48 @@
+---
+// Obrazac ništa ne šalje na poslužitelj: složi poruku i otvori WhatsApp.
+import { site } from '../data/site';
+interface Props { bordered?: boolean }
+const { bordered = false } = Astro.props;
+---
+<form class="ask" id="ask" novalidate style={bordered ? 'border:1px solid var(--line)' : undefined} data-wa={site.whatsapp}>
+  <h3>Pošaljite upit</h3>
+  <div class="two">
+    <div class="field"><label for="f-ime">Ime</label><input id="f-ime" name="ime" autocomplete="name" /></div>
+    <div class="field"><label for="f-mjesto">Mjesto</label><input id="f-mjesto" name="mjesto" autocomplete="address-level2" /></div>
+  </div>
+  <div class="field">
+    <label for="f-sto">Što vas zanima</label>
+    <select id="f-sto" name="sto">
+      <option>Novi bazen</option>
+      <option>Folija u postojeći bazen</option>
+      <option>Strojarnica i oprema</option>
+      <option>Rasvjeta i dodaci</option>
+      <option>Hidroizolacija</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-poruka">Poruka</label>
+    <textarea id="f-poruka" name="poruka" rows="4" placeholder="Npr. bazen 8 × 4 m, kuća u izgradnji"></textarea>
+  </div>
+  <a class="btn btn-send" id="send" href={site.whatsapp} target="_blank" rel="noopener">Pošalji na WhatsApp</a>
+  <p class="note">Gumb otvara WhatsApp s napisanom porukom. Ništa se ne šalje dok je sami ne pošaljete.</p>
+</form>
+
+<script>
+  const form = document.getElementById('ask') as HTMLFormElement | null;
+  const send = document.getElementById('send') as HTMLAnchorElement | null;
+  if (form && send) {
+    const base = form.dataset.wa;
+    const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+    const build = () => {
+      const lines = [`Pozdrav, zanima me: ${v('f-sto')}.`];
+      if (v('f-ime')) lines.push(`Ime: ${v('f-ime')}`);
+      if (v('f-mjesto')) lines.push(`Mjesto: ${v('f-mjesto')}`);
+      if (v('f-poruka')) lines.push(v('f-poruka'));
+      send.href = `${base}?text=${encodeURIComponent(lines.join('\n'))}`;
+    };
+    form.addEventListener('input', build);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    build();
+  }
+</script>

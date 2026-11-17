@@ -1,0 +1,330 @@
+{
+ "cats": [
+  {
+   "id": "gotovi",
+   "label": "Gotovi bazeni"
+  },
+  {
+   "id": "gradnja",
+   "label": "Gradnja"
+  },
+  {
+   "id": "folije",
+   "label": "Folije"
+  },
+  {
+   "id": "strojarnice",
+   "label": "Strojarnice"
+  },
+  {
+   "id": "rasvjeta",
+   "label": "Rasvjeta i dodaci"
+  }
+ ],
+ "items": [
+  {
+   "src": "/radovi/25.webp",
+   "cat": "gotovi",
+   "alt": "Bazen sa stepenicama uz drvenu kuću",
+   "caption": "Bazen uz drvenu kuću",
+   "w": 800,
+   "h": 480
+  },
+  {
+   "src": "/radovi/30.webp",
+   "cat": "gotovi",
+   "alt": "Bazen u obliku slova L s pogledom na more",
+   "caption": "Bazen u obliku slova L",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/16.webp",
+   "cat": "gotovi",
+   "alt": "Bazen s plavom folijom i drvenom nadstrešnicom",
+   "caption": "Plava folija, bijeli rubni kamen",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/11.webp",
+   "cat": "gotovi",
+   "alt": "Dugi bazen sa svijetlom folijom i tamnim stepenicama",
+   "caption": "Svijetla folija, tamne stepenice",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/26.webp",
+   "cat": "gotovi",
+   "alt": "Uski bazen uz terasu kuće",
+   "caption": "Uski bazen uz terasu",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/27.webp",
+   "cat": "gotovi",
+   "alt": "Bazen s pokrivalom na travnjaku",
+   "caption": "Bazen na travnjaku",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/13.webp",
+   "cat": "gotovi",
+   "alt": "Bazen s plavom folijom i sivim opločenjem",
+   "caption": "Bazen uz nadstrešnicu",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/40.webp",
+   "cat": "gotovi",
+   "alt": "Ovalni bazen s vodopadom od inoksa",
+   "caption": "Ovalni bazen s vodopadom",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/29.webp",
+   "cat": "gotovi",
+   "alt": "Bazen u obliku slova L na kosom terenu",
+   "caption": "Bazen na kosom terenu",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/28.webp",
+   "cat": "gotovi",
+   "alt": "Bazen uz kuću s rešetkom strojarnice u opločenju",
+   "caption": "Okno strojarnice uz bazen",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/38.webp",
+   "cat": "gotovi",
+   "alt": "Ovalni bazen napunjen vodom",
+   "caption": "Ovalni bazen",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/05.webp",
+   "cat": "gotovi",
+   "alt": "Bazen s mramornom folijom i stepenicama",
+   "caption": "Mramorna folija sa stepenicama",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/07.webp",
+   "cat": "gotovi",
+   "alt": "Bazen s mramornom folijom uz kamene stepenice",
+   "caption": "Bazen uz kamene stepenice",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/04.webp",
+   "cat": "gotovi",
+   "alt": "Plitki dio bazena s mramornom folijom",
+   "caption": "Mramorna folija, plitki dio",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/20.webp",
+   "cat": "gradnja",
+   "alt": "Oplata i armatura betonskog bazena",
+   "caption": "Oplata i armatura",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/19.webp",
+   "cat": "gradnja",
+   "alt": "Armatura zidova bazena u oplati",
+   "caption": "Armatura zidova",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/21.webp",
+   "cat": "gradnja",
+   "alt": "Oplata bazena na kosom terenu",
+   "caption": "Oplata na kosom terenu",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/22.webp",
+   "cat": "gradnja",
+   "alt": "Skimer ugrađen u armaturu zida",
+   "caption": "Skimer u armaturi",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/17.webp",
+   "cat": "gradnja",
+   "alt": "Bazen od stiropor blokova s ugrađenim elementima",
+   "caption": "Stiropor blokovi",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/18.webp",
+   "cat": "gradnja",
+   "alt": "Zid bazena od stiropor blokova",
+   "caption": "Zid od blokova",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/34.webp",
+   "cat": "gradnja",
+   "alt": "Zidovi bazena s izolacijom prije zatrpavanja",
+   "caption": "Zidovi prije zatrpavanja",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/08.webp",
+   "cat": "gradnja",
+   "alt": "Betonski bazen sa stepenicama prije folije",
+   "caption": "Beton prije folije",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/23.webp",
+   "cat": "folije",
+   "alt": "Folija s uzorkom mramora na stepenicama",
+   "caption": "Mramor, stepenice",
+   "w": 800,
+   "h": 800
+  },
+  {
+   "src": "/radovi/24.webp",
+   "cat": "folije",
+   "alt": "Folija s uzorkom mramora na zidu bazena",
+   "caption": "Mramor, zid",
+   "w": 800,
+   "h": 800
+  },
+  {
+   "src": "/radovi/31.webp",
+   "cat": "folije",
+   "alt": "Bazen obložen sivom folijom",
+   "caption": "Siva folija",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/33.webp",
+   "cat": "folije",
+   "alt": "Siva folija u bazenu ispred kuće",
+   "caption": "Siva folija uz kuću",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/32.webp",
+   "cat": "folije",
+   "alt": "Siva folija prije punjenja",
+   "caption": "Siva folija, detalj",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/35.webp",
+   "cat": "folije",
+   "alt": "Siva folija na zaobljenim stepenicama",
+   "caption": "Zaobljene stepenice",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/37.webp",
+   "cat": "folije",
+   "alt": "Ovalni bazen s plavom folijom tijekom punjenja",
+   "caption": "Plava folija, punjenje",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/02.webp",
+   "cat": "strojarnice",
+   "alt": "Strojarnica s pumpama i filterom",
+   "caption": "Strojarnica s više pumpi",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/00.webp",
+   "cat": "strojarnice",
+   "alt": "Cjevovod i pumpe u strojarnici",
+   "caption": "Cjevovod i pumpe",
+   "w": 800,
+   "h": 600
+  },
+  {
+   "src": "/radovi/09.webp",
+   "cat": "strojarnice",
+   "alt": "Razvod cijevi i doziranje u strojarnici",
+   "caption": "Razvod i doziranje",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/14.webp",
+   "cat": "strojarnice",
+   "alt": "Pješčani filter i pumpa",
+   "caption": "Filter i pumpa",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/39.webp",
+   "cat": "strojarnice",
+   "alt": "Upravljačka jedinica bazena",
+   "caption": "Upravljačka jedinica",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/15.webp",
+   "cat": "rasvjeta",
+   "alt": "Vanjski bazen noću s podvodnom rasvjetom",
+   "caption": "Podvodna rasvjeta",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/10.webp",
+   "cat": "rasvjeta",
+   "alt": "Unutarnji bazen s plavom LED rasvjetom",
+   "caption": "Unutarnji bazen, plavo svjetlo",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/12.webp",
+   "cat": "rasvjeta",
+   "alt": "Unutarnji bazen s rasvjetom u boji",
+   "caption": "Rasvjeta u boji",
+   "w": 800,
+   "h": 1067
+  },
+  {
+   "src": "/radovi/36.webp",
+   "cat": "rasvjeta",
+   "alt": "Zimsko pokrivalo na bazenu",
+   "caption": "Zimsko pokrivalo",
+   "w": 800,
+   "h": 1067
+  }
+ ]
+}

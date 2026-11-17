@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keramikamartic.hr/sitemap-index.xml

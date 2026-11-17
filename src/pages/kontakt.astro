@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CallCard from '../components/CallCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site, breadcrumbLd } from '../data/site';
+---
+<Base
+  title="Kontakt | Martić, ugradnja bazenske opreme"
+  description="Nazovite 098 175 5428 ili pišite na WhatsApp. Dogovorite besplatnu izmjeru i ponudu za bazen, foliju, opremu ili hidroizolaciju."
+  jsonLd={[breadcrumbLd('Kontakt', '/kontakt/')]}
+>
+  <PageHead crumb="Kontakt" eyebrow="Kontakt" h1="Javite se, dogovorimo izmjeru" />
+  <div class="waves" role="presentation"></div>
+  <div class="wrap article">
+    <article class="prose">
+      <p class="lead">Najbrže je pozivom ili porukom na WhatsApp. Pošaljite fotografiju dvorišta i okvirne dimenzije, pa ćemo vam odmah reći što je izvedivo. Na izmjeru dolazimo besplatno.</p>
+      <p><a class="big-phone" style="color:var(--navy)" href={site.phoneHref}>{site.phone}</a></p>
+      <h2>Podaci</h2>
+      <ul>
+        <li>Telefon i WhatsApp: <a href={site.phoneHref}>{site.phone}</a></li>
+        <li>E-mail: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>Adresa: {site.street}, {site.town}</li>
+        <li>Područje rada: cijela Hrvatska</li>
+      </ul>
+      <h2>Pošaljite upit</h2>
+      <ContactForm bordered />
+      <h2>Što nam pomaže da brže odgovorimo</h2>
+      <ul>
+        <li>mjesto gdje je parcela</li>
+        <li>okvirne dimenzije bazena koji želite</li>
+        <li>fotografija dvorišta ili postojećeg bazena</li>
+        <li>kada biste htjeli da bazen bude gotov</li>
+      </ul>
+    </article>
+    <aside class="side"><CallCard /></aside>
+  </div>
+</Base>

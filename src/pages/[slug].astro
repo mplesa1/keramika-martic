@@ -1,0 +1,44 @@
+---
+// Stranice usluga. Sadržaj je u src/data/services.json.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import CallCard from '../components/CallCard.astro';
+import services from '../data/services.json';
+import { site, faqLd, breadcrumbLd } from '../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props;
+const path = `/${s.slug}/`;
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.h1,
+  description: s.desc,
+  url: `${site.url}${path}`,
+  provider: { '@id': `${site.url}/#obrt` },
+  areaServed: { '@type': 'Country', name: 'Hrvatska' },
+};
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.title} description={s.desc} image={s.img} jsonLd={[serviceLd, breadcrumbLd(s.nav, path), faqLd(s.faq)]}>
+  <PageHead crumb={s.nav} eyebrow={s.eyebrow} h1={s.h1} intro={s.intro} img={s.img} imgAlt={s.img_alt} />
+  <div class="waves" role="presentation"></div>
+  <div class="wrap article">
+    <article class="prose">
+      <Fragment set:html={s.body} />
+      <h2>Česta pitanja</h2>
+      <Faq items={s.faq} />
+    </article>
+    <aside class="side">
+      <CallCard />
+      <div class="card">
+        <h3>Ostale usluge</h3>
+        <ul>{others.map((o) => <li><a href={`/${o.slug}/`}>{o.nav}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+</Base>
