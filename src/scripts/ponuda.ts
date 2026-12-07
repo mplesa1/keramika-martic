@@ -6,7 +6,7 @@ import {
 
 type Cfg = {
   obrt: Obrt;
-  brze: { opis: string; jedinica: string; cijena: number }[];
+  brze: { opis: string; kolicina: number; jedinica: string; cijena: number }[];
   jedinice: string[];
   napomena: string;
 };
@@ -124,11 +124,11 @@ for (const b of [...cfg.brze, null]) {
   btn.textContent = b ? `+ ${b.opis}` : '+ Druga stavka';
   if (!b) btn.className = 'prazna';
   btn.addEventListener('click', () => {
-    p.stavke.push(b ? { opis: b.opis, kolicina: 0, jedinica: b.jedinica, cijena: b.cijena } : { opis: '', kolicina: 1, jedinica: 'kom', cijena: 0 });
+    p.stavke.push(b ? { opis: b.opis, kolicina: b.kolicina, jedinica: b.jedinica, cijena: b.cijena } : { opis: '', kolicina: 1, jedinica: 'kom', cijena: 0 });
     spremiRadnu();
     crtajStavke();
     const zadnja = $('stavke').lastElementChild!;
-    (zadnja.querySelector(b ? '[data-f=kolicina]' : '[data-f=opis]') as HTMLElement).focus();
+    (zadnja.querySelector(!b ? '[data-f=opis]' : b.cijena ? '[data-f=kolicina]' : '[data-f=cijena]') as HTMLElement).focus();
   });
   brze.append(btn);
 }
@@ -315,6 +315,8 @@ document.querySelectorAll<HTMLElement>('[data-close]').forEach((b) =>
 );
 
 crtaj();
+// Zamoli preglednik da ponude ne briše sam kad mobitelu ponestane mjesta
+navigator.storage?.persist?.().catch(() => {});
 // Unaprijed učitaj PDF modul i fontove da slanje bude brže
 setTimeout(() => {
   pdfModul();

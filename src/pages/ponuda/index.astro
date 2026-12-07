@@ -19,7 +19,13 @@ const cfg = {
     web: 'keramikamartic.hr',
     potpis: 'Anto Martić',
   },
-  brze: cjenici[0].stavke.map((s) => ({ opis: s.naziv, jedinica: s.jedinica, cijena: s.cijena })),
+  // Gumbi za brzo dodavanje stavke. Cijena 0 znači da se upisuje za svaku ponudu.
+  brze: [
+    ...cjenici[0].stavke
+      .filter((s) => s.naziv === 'Varenje bazenske folije')
+      .map((s) => ({ opis: s.naziv, kolicina: 0, jedinica: s.jedinica, cijena: s.cijena })),
+    { opis: 'Montaža strojarnice', kolicina: 1, jedinica: 'kompl.', cijena: 0 },
+  ],
   jedinice: ['m²', 'm', 'kom', 'kompl.', 'sat', 'paušal'],
   napomena:
     'Cijena uključuje materijal i radove navedene u ponudi. Radovi i materijal koji nisu navedeni naplaćuju se posebno, uz prethodni dogovor.\nJamstvo na izvedene radove je 3 godine, a na materijal vrijedi jamstvo proizvođača.',
