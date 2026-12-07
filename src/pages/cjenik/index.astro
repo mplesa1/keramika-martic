@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CallCard from '../../components/CallCard.astro';
+import { cjenici, eur, imeDatoteke } from '../../data/cjenik';
+import { breadcrumbLd } from '../../data/site';
+
+const [vazeci, ...arhiva] = cjenici;
+const datum = (s: string) => {
+  const [d, t] = s.split(' ');
+  const [g, m, dan] = d.split('-');
+  return `${+dan}. ${+m}. ${g}. u ${t}`;
+};
+---
+<Base
+  title="Cjenik usluga | Martić, ugradnja bazenske opreme"
+  description="Cjenik usluga s cijenom i baznom cijenom na 10. 9. 2026.: varenje bazenske folije, postavljanje keramike i hidroizolacija po m². Ostali radovi po ponudi."
+  jsonLd={[breadcrumbLd('Cjenik', '/cjenik/')]}
+>
+  <PageHead crumb="Cjenik" eyebrow="Cjenik" h1="Cjenik usluga" />
+  <div class="waves" role="presentation"></div>
+  <div class="wrap article">
+    <article class="prose">
+      <p>Cijene su u eurima, po kvadratnom metru. Obrt nije u sustavu PDV-a, pa je navedena cijena konačna. Izgradnja bazena, strojarnica, rasvjeta i ostali radovi naplaćuju se prema pisanoj ponudi nakon besplatne izmjere.</p>
+
+      <div class="tablewrap">
+        <table class="prices fit">
+          <caption class="sr-only">Važeći cjenik usluga</caption>
+          <thead>
+            <tr>
+              <th scope="col">Usluga</th>
+              <th scope="col" class="num">Cijena</th>
+              <th scope="col" class="num">Bazna cijena</th>
+            </tr>
+          </thead>
+          <tbody>
+            {vazeci.stavke.map((s) => (
+              <tr>
+                <th scope="row">{s.naziv}</th>
+                <td class="num"><strong>{eur(s.cijena)} €</strong><span class="when">po {s.jedinica}</span></td>
+                <td class="num">{eur(s.bazna)} €<span class="when">na {s.baznaDatum}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Bazna cijena je cijena iste usluge na dan 10. rujna 2026., koju ističemo po Pravilniku o isticanju bazne cijene proizvoda (NN 132/2026).</p>
+
+      <h2>Cjenik za preuzimanje</h2>
+      <div class="filebox">
+        <strong>Važeći cjenik, objavljen {datum(vazeci.objavljeno)}</strong>
+        <a href={`/cjenik/${imeDatoteke(vazeci)}`} download><code>{imeDatoteke(vazeci)}</code></a>
+        <span class="note">CSV datoteka, UTF-8, stupci odvojeni točkom sa zarezom.</span>
+      </div>
+
+      {arhiva.length > 0 && (
+        <>
+          <h2>Raniji cjenici</h2>
+          <ul>
+            {arhiva.map((c) => (
+              <li>
+                Objavljen {datum(c.objavljeno)}: <a href={`/cjenik/${imeDatoteke(c)}`} download>{imeDatoteke(c)}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </article>
+    <aside class="side"><CallCard /></aside>
+  </div>
+</Base>

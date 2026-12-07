@@ -25,6 +25,7 @@ npm run preview  # pregled izgrađene stranice
 | Fotografije u galeriji Radovi | `src/data/gallery.json` i `public/radovi/` |
 | Glavna stranica | `src/pages/index.astro` |
 | Izgled | `src/styles/global.css` |
+| Cjenik (cijene, bazne cijene, CSV datoteka) | `src/data/cjenik.ts`, upute su na vrhu datoteke |
 | Opis za AI tražilice | `public/llms.txt` |
 
 Tekstovi u JSON datotekama su HTML, pa poveznice pišu kao `<a href="/bazenske-folije/">`.
