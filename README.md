@@ -38,6 +38,14 @@ Fotografije idu u `public/img/` ili `public/radovi/` kao `.webp`, najviše oko 1
 
 Iz JPG-a u WebP: `cwebp -q 78 -resize 1300 0 slika.jpg -o public/img/ime-slike.webp`
 
+## Ponude
+
+Alat za ponude je na `/ponuda/` (nije u izborniku, sitemapu ni tražilicama). Martić ga otvori na mobitelu i doda na početni zaslon. Ponuda se sprema samo u pregledniku tog uređaja, a PDF se izrađuje u pregledniku (pdf-lib) i šalje preko izbornika za dijeljenje.
+
+- Podaci obrta i potpis: `src/pages/ponuda/index.astro` (`cfg`), brzi gumbi se pune iz važećeg cjenika.
+- Izgled PDF-a: `src/scripts/ponuda-pdf.ts`. Fontovi u `public/ponuda/` su Figtree i Barlow Condensed (OFL) spojeni iz latin i latin-ext podskupa, zbog hrvatskih slova.
+- Na svakoj ponudi piše „OVO NIJE FISKALIZIRANI RAČUN” i napomena o PDV-u (čl. 90. st. 1.).
+
 ## Objava
 
 Svaki push na `master` pokreće `.github/workflows/deploy.yml`, koji izgradi stranicu i objavi je na GitHub Pages. Domena se postavlja datotekom `public/CNAME`.

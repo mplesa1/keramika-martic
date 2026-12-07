@@ -1,0 +1,11 @@
+{
+  "name": "Martić ponude",
+  "short_name": "Ponude",
+  "start_url": "/ponuda/",
+  "scope": "/ponuda/",
+  "display": "standalone",
+  "background_color": "#EEF5FB",
+  "theme_color": "#1959A6",
+  "lang": "hr",
+  "icons": [{ "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

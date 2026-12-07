@@ -1,0 +1,218 @@
+---
+// Alat za izradu ponuda. Nije dio javne stranice: nema ga u izborniku ni u
+// sitemapu, a tražilicama je zabranjen (noindex i robots.txt). Ponude se
+// spremaju samo u pregledniku na uređaju na kojem su napravljene.
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/600.css';
+import '@fontsource/figtree/700.css';
+import { site } from '../../data/site';
+import { cjenici } from '../../data/cjenik';
+
+const cfg = {
+  obrt: {
+    naziv: site.legalName,
+    adresa: `${site.street}, ${site.town}`,
+    oib: site.oib,
+    telefon: site.phone,
+    email: site.email,
+    web: 'keramikamartic.hr',
+    potpis: 'Anto Martić',
+  },
+  brze: cjenici[0].stavke.map((s) => ({ opis: s.naziv, jedinica: s.jedinica, cijena: s.cijena })),
+  jedinice: ['m²', 'm', 'kom', 'kompl.', 'sat', 'paušal'],
+  napomena:
+    'Cijena uključuje materijal i radove navedene u ponudi. Radovi i materijal koji nisu navedeni naplaćuju se posebno, uz prethodni dogovor.\nJamstvo na izvedene radove je 3 godine, a na materijal vrijedi jamstvo proizvođača.',
+};
+---
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ponude | Martić</title>
+  <meta name="theme-color" content="#1959A6" />
+  <link rel="manifest" href="/ponuda/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ponude" />
+</head>
+<body>
+  <script type="application/json" id="cfg" set:html={JSON.stringify(cfg)}></script>
+
+  <header class="top">
+    <img src="/logo.svg" alt="Martić" width="612" height="198" />
+    <div class="top-btns">
+      <button type="button" class="ghost" id="btn-spremljene">Spremljene</button>
+      <button type="button" class="ghost" id="btn-nova">+ Nova</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row2">
+        <label>Broj ponude<input id="broj" autocomplete="off" /></label>
+        <label>Datum<input id="datum" type="date" /></label>
+      </div>
+      <label>Vrijedi (dana)<input id="vrijedi" inputmode="numeric" /></label>
+      <p class="hint" id="vrijedi-do"></p>
+    </section>
+
+    <section class="card">
+      <h2>Kupac</h2>
+      <label>Ime i prezime ili tvrtka<input id="k-ime" autocomplete="off" /></label>
+      <label>Adresa<input id="k-adresa" autocomplete="off" /></label>
+      <label>Poštanski broj i mjesto<input id="k-mjesto" autocomplete="off" /></label>
+      <details>
+        <summary>Još podataka (OIB, telefon, e-mail)</summary>
+        <label>OIB<input id="k-oib" inputmode="numeric" autocomplete="off" /></label>
+        <label>Telefon<input id="k-telefon" type="tel" autocomplete="off" /></label>
+        <label>E-mail<input id="k-email" type="email" autocomplete="off" /></label>
+      </details>
+      <label>Mjesto izvođenja radova <span class="opt">(ako je drugdje)</span><input id="mjesto-radova" autocomplete="off" /></label>
+    </section>
+
+    <section class="card">
+      <h2>Stavke</h2>
+      <ol id="stavke" class="stavke"></ol>
+      <p class="hint">Dodaj stavku:</p>
+      <div class="chips" id="brze"></div>
+      <div class="total"><span>Ukupno</span><strong id="ukupno">0,00 €</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Napomena</h2>
+      <textarea id="napomena" rows="5"></textarea>
+      <p class="hint">Na ponudi uvijek piše i da obrt nije u sustavu PDV-a te „OVO NIJE FISKALIZIRANI RAČUN”.</p>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <button type="button" class="ghost" id="btn-preuzmi">Preuzmi PDF</button>
+    <button type="button" class="primary" id="btn-posalji">Pošalji PDF</button>
+  </footer>
+
+  <dialog id="dlg-spremljene">
+    <div class="dlg-head"><h2>Spremljene ponude</h2><button type="button" class="x" data-close aria-label="Zatvori">×</button></div>
+    <ul id="lista" class="lista"></ul>
+  </dialog>
+
+  <dialog id="dlg-spremno">
+    <h2>PDF je spreman</h2>
+    <p>Tapni „Pošalji” i odaberi WhatsApp, Viber ili e-mail.</p>
+    <div class="dlg-btns">
+      <button type="button" class="ghost" data-close>Zatvori</button>
+      <button type="button" class="primary" id="btn-posalji-2">Pošalji</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="tpl-stavka">
+    <li class="stavka">
+      <div class="st-head">
+        <span class="rb"></span>
+        <button type="button" class="x" data-del aria-label="Obriši stavku">×</button>
+      </div>
+      <textarea data-f="opis" rows="2" placeholder="Opis radova ili materijala"></textarea>
+      <div class="row3">
+        <label>Količina<input data-f="kolicina" inputmode="decimal" /></label>
+        <label>J. mj.<select data-f="jedinica"></select></label>
+        <label>Cijena €<input data-f="cijena" inputmode="decimal" /></label>
+      </div>
+      <p class="iznos">Iznos: <strong></strong></p>
+    </li>
+  </template>
+
+  <script>
+    import '../../scripts/ponuda.ts';
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --navy: #1959a6; --sky: #50ade5; --ink: #1b2836; --muted: #5d6b7a;
+    --mist: #eef5fb; --line: #d5e3f0; --r: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--mist); color: var(--ink);
+    font: 16px/1.45 Figtree, system-ui, sans-serif;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  h2 { font: 700 1.25rem/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .02em; color: var(--navy); margin: 0 0 12px; }
+  .top {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top)); background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .top img { height: 40px; width: auto; }
+  .top-btns { display: flex; gap: 8px; }
+  main { max-width: 680px; margin: 0 auto; padding: 14px 12px; display: grid; gap: 14px; }
+  .card { background: #fff; border-radius: var(--r); padding: 16px; border: 1px solid var(--line); }
+  label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+  .opt { font-weight: 400; }
+  input, select, textarea {
+    display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--ink);
+    padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgb(25 89 166 / .15); }
+  textarea { resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr .9fr 1.1fr; gap: 8px; }
+  .row3 label { margin-bottom: 0; }
+  .hint { font-size: .85rem; color: var(--muted); margin: -4px 0 10px; }
+  details { margin-bottom: 12px; }
+  summary { cursor: pointer; color: var(--navy); font-weight: 600; font-size: .9rem; padding: 4px 0 10px; }
+  .stavke { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
+  .stavka { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; background: #fbfdff; }
+  .st-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .rb { font-weight: 700; color: var(--navy); }
+  .stavka textarea { margin: 0 0 10px; }
+  .iznos { margin: 8px 0 0; text-align: right; font-size: .9rem; color: var(--muted); }
+  .iznos strong { color: var(--ink); }
+  .x { border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); padding: 2px 8px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button {
+    border: 1.5px solid var(--navy); color: var(--navy); background: #fff; border-radius: 999px;
+    padding: 8px 14px; font: 600 .9rem Figtree, sans-serif; cursor: pointer;
+  }
+  .chips button.prazna { background: var(--navy); color: #fff; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--line); }
+  .total span { font-weight: 600; }
+  .total strong { font: 700 1.8rem 'Barlow Condensed', sans-serif; color: var(--navy); }
+  button { font: inherit; }
+  .primary, .ghost { border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+  .primary { background: var(--navy); color: #fff; border: 0; }
+  .ghost { background: #fff; color: var(--navy); border: 1.5px solid var(--line); }
+  .top .ghost { padding: 8px 12px; font-size: .9rem; }
+  .primary:disabled { opacity: .6; }
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 10px; justify-content: center;
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line);
+  }
+  .bar .primary { flex: 1; max-width: 380px; font-size: 1.05rem; }
+  dialog { border: 0; border-radius: 16px; padding: 18px; width: min(92vw, 520px); max-height: 80vh; color: var(--ink); }
+  dialog::backdrop { background: rgb(15 58 110 / .45); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; }
+  .dlg-head h2 { margin: 0; }
+  .dlg-btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .lista { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .lista li { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .lista .otvori { all: unset; cursor: pointer; display: block; width: 100%; }
+  .lista .naslov { display: block; font-weight: 700; }
+  .lista .meta { display: block; font-size: .85rem; color: var(--muted); }
+  .lista .akcije { display: flex; gap: 14px; margin-top: 6px; }
+  .lista .akcije button { border: 0; background: none; color: var(--navy); font-weight: 600; padding: 4px 0; cursor: pointer; font-size: .9rem; }
+  .lista .akcije .del { color: #b3261e; }
+  .prazno { color: var(--muted); }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .9rem;
+    opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; white-space: nowrap;
+  }
+  .toast.on { opacity: 1; }
+</style>
