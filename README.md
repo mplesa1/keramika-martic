@@ -45,6 +45,8 @@ Alat za ponude je na `/ponuda/` (nije u izborniku, sitemapu ni tražilicama). Ma
 - Podaci obrta i potpis: `src/pages/ponuda/index.astro` (`cfg`), brzi gumbi se pune iz važećeg cjenika.
 - Izgled PDF-a: `src/scripts/ponuda-pdf.ts`. Fontovi u `public/ponuda/` su Figtree i Barlow Condensed (OFL) spojeni iz latin i latin-ext podskupa, zbog hrvatskih slova.
 - Na svakoj ponudi piše „OVO NIJE FISKALIZIRANI RAČUN” i napomena o PDV-u (čl. 90. st. 1.).
+- Rad bez interneta: `public/ponuda/sw.js`. Stranica ide s mreže (4 s), inače iz spremnika. Kad mijenjaš fontove, logo ili manifest, povećaj `CACHE` (npr. `ponude-v2`).
+- Sigurnosna kopija (u „Spremljene”): sve ponude u jednoj `.txt` datoteci s JSON-om; vraćanje spaja kopiju s ponudama na uređaju.
 
 ## Objava
 

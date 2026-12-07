@@ -12,7 +12,7 @@ type Cfg = {
 };
 
 const cfg: Cfg = JSON.parse(document.getElementById('cfg')!.textContent!);
-const K = { ponude: 'martic-ponude', brojac: 'martic-ponuda-brojac', radna: 'martic-ponuda-radna', napomena: 'martic-ponuda-napomena' };
+const K = { ponude: 'martic-ponude', brojac: 'martic-ponuda-brojac', radna: 'martic-ponuda-radna', napomena: 'martic-ponuda-napomena', kopija: 'martic-ponuda-kopija' };
 
 const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
 const procitaj = <T>(k: string, def: T): T => {
@@ -306,8 +306,72 @@ function crtajListu() {
   }
 }
 
+// ---------- Sigurnosna kopija ----------
+// Sve ponude u jednoj tekstualnoj datoteci (.txt jer je mobiteli bez problema
+// šalju mailom i WhatsAppom). Vraćanje spaja kopiju s ponudama na uređaju.
+type Kopija = { vrsta: 'martic-ponude'; verzija: 1; izradjeno: string; ponude: Ponuda[]; brojac: unknown; napomena: string | null };
+
+function crtajInfoKopije() {
+  const zadnja = localStorage.getItem(K.kopija);
+  $('kopija-info').textContent = zadnja
+    ? `Zadnja kopija: ${datumHr(zadnja.slice(0, 10))}`
+    : 'Kopija još nije napravljena. Spremi je i pošalji sebi na mail.';
+}
+
+$('btn-kopija').addEventListener('click', async () => {
+  const sve = spremljene();
+  if (!sve.length) return toast('Nema spremljenih ponuda');
+  const k: Kopija = {
+    vrsta: 'martic-ponude', verzija: 1, izradjeno: new Date().toISOString(),
+    ponude: sve, brojac: procitaj(K.brojac, null), napomena: localStorage.getItem(K.napomena),
+  };
+  const f = new File([JSON.stringify(k)], `Ponude kopija ${danas()}.txt`, { type: 'text/plain' });
+  localStorage.setItem(K.kopija, danas());
+  crtajInfoKopije();
+  try {
+    if (!(await podijeli(f))) preuzmi(f);
+  } catch (e) {
+    if ((e as DOMException).name !== 'AbortError') preuzmi(f);
+  }
+});
+
+$('btn-vrati').addEventListener('click', () => $('file-kopija').click());
+$('file-kopija').addEventListener('change', async (e) => {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  let k: Kopija;
+  try {
+    k = JSON.parse(await file.text());
+    if (k.vrsta !== 'martic-ponude' || !Array.isArray(k.ponude)) throw new Error('kriva datoteka');
+  } catch {
+    return toast('To nije kopija ponuda');
+  }
+  const tu = spremljene();
+  const poId = new Map(tu.map((x) => [x.id, x]));
+  let novih = 0;
+  for (const x of k.ponude) {
+    const postoji = poId.get(x.id);
+    if (!postoji) novih++;
+    if (!postoji || (x.spremljeno ?? '') > (postoji.spremljeno ?? '')) poId.set(x.id, x);
+  }
+  if (!confirm(`U kopiji je ${k.ponude.length} ponuda, od toga ${novih} novih. Vratiti ih?`)) return;
+  const spojeno = [...poId.values()].sort((a, b) => (b.spremljeno ?? '').localeCompare(a.spremljeno ?? ''));
+  zapisi(K.ponude, spojeno);
+  // Brojač: najveći broj u tekućoj godini iz svih ponuda
+  const g = new Date().getFullYear();
+  const zadnji = Math.max(0, ...spojeno.map((x) => x.broj.split('/')).filter(([, gg]) => +gg === g).map(([n]) => parseInt(n, 10) || 0));
+  const tren = procitaj<{ godina: number; zadnji: number }>(K.brojac, { godina: g, zadnji: 0 });
+  zapisi(K.brojac, { godina: g, zadnji: Math.max(zadnji, tren.godina === g ? tren.zadnji : 0) });
+  if (k.napomena && !localStorage.getItem(K.napomena)) localStorage.setItem(K.napomena, k.napomena);
+  crtajListu();
+  toast(`Vraćeno, ${spojeno.length} ponuda na popisu`);
+});
+
 $('btn-spremljene').addEventListener('click', () => {
   crtajListu();
+  crtajInfoKopije();
   $<HTMLDialogElement>('dlg-spremljene').showModal();
 });
 document.querySelectorAll<HTMLElement>('[data-close]').forEach((b) =>
@@ -317,6 +381,16 @@ document.querySelectorAll<HTMLElement>('[data-close]').forEach((b) =>
 crtaj();
 // Zamoli preglednik da ponude ne briše sam kad mobitelu ponestane mjesta
 navigator.storage?.persist?.().catch(() => {});
+
+// Rad bez interneta: service worker sprema stranicu i sve što je učitala.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/ponuda/sw.js', { scope: '/ponuda/' }).catch(() => {});
+  setTimeout(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    const spremi = performance.getEntriesByType('resource').map((r) => r.name);
+    reg.active?.postMessage({ spremi });
+  }, 4000);
+}
 // Unaprijed učitaj PDF modul i fontove da slanje bude brže
 setTimeout(() => {
   pdfModul();

@@ -103,6 +103,16 @@ const cfg = {
   <dialog id="dlg-spremljene">
     <div class="dlg-head"><h2>Spremljene ponude</h2><button type="button" class="x" data-close aria-label="Zatvori">×</button></div>
     <ul id="lista" class="lista"></ul>
+    <div class="kopija">
+      <h3>Sigurnosna kopija</h3>
+      <p class="hint" id="kopija-info"></p>
+      <p class="hint">Ponude su spremljene samo na ovom mobitelu. Kopiju povremeno pošalji sebi na mail, a na novom mobitelu je vrati.</p>
+      <div class="dlg-btns">
+        <button type="button" class="ghost" id="btn-vrati">Vrati iz kopije</button>
+        <button type="button" class="primary" id="btn-kopija">Spremi kopiju</button>
+      </div>
+      <input type="file" id="file-kopija" accept=".txt,.json,text/plain,application/json" hidden />
+    </div>
   </dialog>
 
   <dialog id="dlg-spremno">
@@ -144,6 +154,7 @@ const cfg = {
     --mist: #eef5fb; --line: #d5e3f0; --r: 12px;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--mist); color: var(--ink);
@@ -215,6 +226,9 @@ const cfg = {
   .lista .akcije button { border: 0; background: none; color: var(--navy); font-weight: 600; padding: 4px 0; cursor: pointer; font-size: .9rem; }
   .lista .akcije .del { color: #b3261e; }
   .prazno { color: var(--muted); }
+  .kopija { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--line); }
+  .kopija h3 { margin: 0 0 8px; font-size: 1rem; }
+  .kopija .hint { margin: 0 0 8px; }
   .toast {
     position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .9rem;
