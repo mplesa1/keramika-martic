@@ -9,6 +9,7 @@ type Cfg = {
   brze: { opis: string; kolicina: number; jedinica: string; cijena: number }[];
   jedinice: string[];
   napomena: string;
+  stareNapomene: string[];
 };
 
 const cfg: Cfg = JSON.parse(document.getElementById('cfg')!.textContent!);
@@ -41,7 +42,12 @@ function nova(): Ponuda {
   };
 }
 
+// Stara zadana napomena (nepromijenjena) zamjenjuje se novom
+const stara = (t: string | null) => t !== null && cfg.stareNapomene.includes(t.replace(/\r\n/g, '\n'));
+if (stara(localStorage.getItem(K.napomena))) localStorage.removeItem(K.napomena);
+
 let p: Ponuda = procitaj<Ponuda | null>(K.radna, null) ?? nova();
+if (stara(p.napomena)) p.napomena = cfg.napomena;
 
 // ---------- Prikaz ----------
 const polja: [string, () => string, (v: string) => void][] = [
